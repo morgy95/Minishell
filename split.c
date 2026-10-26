@@ -25,51 +25,53 @@ char	**safe_maloc(char **txt, char *str)
 	int	j;
 	int	start;
 
-	txt = malloc((countSpace(str) + 1) * sizeof(char *));
 	i = 0;
 	j = 0;
 	start = 0;
+	txt = malloc((countSpace(str) + 1) * sizeof(char *));
+	if (!txt)
+		return (NULL);
 	while (str[i])
 	{
-		if (str[0] == ' ')
+		while (str[i] == ' ')
 			i++;
-		if ((str[i] == ' ' && str[i + 1] != ' ') || str[i + 1] == '\0')
-		{
-			txt[j] = malloc((i - start) * sizeof(char));
-			j++;
-			start = i;
-		}
-		i++;
+		if (str[i] == '\0')
+			break ;
+		start = i;
+		while (str[i] && str[i] != ' ')
+			i++;
+		txt[j] = malloc((i - start + 1) * sizeof(char));
+		j++;
 	}
+	txt[j] = NULL;
 	return (txt);
 }
 
 char	**split(char *str)
 {
-	char **txt;
-	int i = 0;
-	int a = 0;
-	int j = 0;
+	char	**txt;
 
-	printf("\n");
+	int(i) = 0;
+	int(j) = 0;
+	int(a) = 0;
 	txt = safe_maloc(txt, str);
+	if (!txt)
+		return (NULL);
 	while (str[i])
 	{
-		txt[j][a] = str[i];
-		if ((str[i] == ' ' && str[i + 1] != ' ') || str[i + 1] == '\0')
+		while (str[i] == ' ')
+			i++;
+		if (str[i] == '\0')
+			break ;
+		a = 0;
+		while (str[i] && str[i] != ' ')
 		{
-			if (str[i + 1] == '\0' && str[i] != ' ')
-			{
-				txt[j][a] = str[i];
-				a++;
-			}
-			txt[j][a] = '\0';
-			a = 0;
-			j++;
+			txt[j][a] = str[i];
+			a++;
+			i++;
 		}
-		a++;
-		i++;
+		txt[j][a] = '\0';
+		j++;
 	}
-	txt[j] = '\0';
 	return (txt);
 }
