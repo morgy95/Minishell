@@ -3,7 +3,6 @@
 int	main(void)
 {
 	int i = 0;
-	int j = 0;
 	char **text;
 	char *input = readline("morgy> ");
 	if (input == NULL)
@@ -17,7 +16,7 @@ int	main(void)
 	}
 	else
 	{
-		printf("Vous avez tape : %s", input);
+		printf("Vous avez tape : %s\n", input);
 		text = split(input);
 		while (text[i])
 		{

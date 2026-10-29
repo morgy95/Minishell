@@ -47,19 +47,24 @@ void	ft_print(char *str, char **charset)
 	}
 	else
 	{
-		while (charset[i][0])
+		if (str != NULL)
 		{
-			repere = ft_find(str, repere, "%d");
-			while (start < repere)
+			while (charset[i][0])
 			{
-				write(1, &str[start], 1);
-				start++;
+				repere = ft_find(str, repere, "%d");
+				while (start < repere)
+				{
+					write(1, &str[start], 1);
+					start++;
+				}
+				write(1, charset[i], ft_strlen(charset[i]));
+				start += 2;
+				repere = start;
+				i++;
 			}
-			write(1, charset[i], ft_strlen(charset[i]));
-			start += 2;
-			repere = start;
-			i++;
 		}
+		else
+			write(1, "", 0);
 	}
 	write(1, "\n", 1);
 }
