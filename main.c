@@ -1,37 +1,59 @@
 #include "source.h"
 
-int	main(void)
+void	free_tab(char **tab)
 {
-	int i = 0;
-	char **text;
-	char *input = readline("morgy> ");
-	if (input == NULL)
-	{
-		ft_print("Fermeture du terminal (CTRL + D)\n", NULL);
-		return (0);
-	}
-	if (input[0] == '\0')
-	{
-		printf("Vous avez simplement appuye sur Entree !\\n");
-	}
-	else
-	{
-		printf("Vous avez tape : %s\n", input);
-		text = split(input);
-		while (text[i])
-		{
-			ft_print(text[i], NULL);
-			// printf("%s\n", text[i]);
-			i++;
-		}
-	}
+	int	i;
 
-	while (text[i])
+	i = 0;
+	while (tab[i])
 	{
-		free(text[i]);
+		free(tab[i]);
 		i++;
 	}
-	free(text);
-	free(input);
+	free(tab);
+}
+
+void	free_tokens(t_token *head)
+{
+	t_token	*tmp;
+
+	while (head)
+	{
+		tmp = head->next;
+		free(head->value);
+		free(head);
+		head = tmp;
+	}
+}
+
+int	main(void)
+{
+	char	*input;
+	char	**text;
+	t_token	*tokens;
+
+	while (1)
+	{
+		input = readline("morgy> ");
+		if (!input)
+		{
+			printf("exit\n");
+			break ;
+		}
+		if (*input)
+		{
+			text = split(input);
+			tokens = build_tokens(text);
+			
+			// char **text =  {tokens->type, tokens->value};
+			// ft_print("%d ; %d", test);
+
+			printf("type ; %d | value ; %s\n", tokens->type, tokens->value);
+
+			free_tab(text);
+			free_tokens(tokens);
+		}
+		free(input);
+	}
 	return (0);
 }

@@ -4,10 +4,34 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-int		ft_strlen(char *str);
-int		ft_find(char *str, int start, char *search);
-void	ft_print(char *str, char **charset);
+typedef enum e_token_type
+{
+	WORD,
+	PIPE,
+	REDIR_IN,
+	REDIR_OUT,
+	APPEND,
+	HEREDOC
+}					t_token_type;
 
-char	**safe_maloc(char **txt, char *str);
-int		countSeparator(char *str);
-char	**split(char *str);
+typedef struct s_token
+{
+	t_token_type	type;
+	char			*value;
+	struct s_token	*next;
+}					t_token;
+
+int					ft_strlen(char *str);
+int					ft_find(char *str, int start, char *search);
+void				ft_print(char *str, char **charset);
+
+char				**safe_maloc(char **txt, char *str);
+int					countSeparator(char *str);
+char				**split(char *str);
+
+int					ft_strcmp(char *s1, char *s2);
+char				*ft_strdup(char *str);
+t_token_type		get_type(char *s);
+t_token				*new_token(char *value);
+void				add_token_back(t_token **head, t_token *new);
+t_token				*build_tokens(char **text);
