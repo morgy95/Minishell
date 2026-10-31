@@ -44,9 +44,6 @@ int	main(void)
 		{
 			text = split(input);
 			tokens = build_tokens(text);
-			
-			// char **text =  {tokens->type, tokens->value};
-			// ft_print("%d ; %d", test);
 
 			printf("type ; %d | value ; %s\n", tokens->type, tokens->value);
 

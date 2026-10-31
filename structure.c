@@ -7,7 +7,7 @@ int	ft_strcmp(char *s1, char *s2)
 	i = 0;
 	while (s1[i] && s2[i] && (s1[i] == s2[i]))
 		i++;
-	return (s1 - s2);
+	return (s1[i] - s2[i]);
 }
 char	*ft_strdup(char *str)
 {
@@ -72,8 +72,8 @@ void	add_token_back(t_token **head, t_token *new)
 
 t_token	*build_tokens(char **text)
 {
-	t_token	*head;
-	int		i;
+	t_token *head;
+	int i;
 
 	head = NULL;
 	i = 0;
