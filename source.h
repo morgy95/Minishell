@@ -32,6 +32,9 @@ char				**split(char *str);
 int					ft_strcmp(char *s1, char *s2);
 char				*ft_strdup(char *str);
 t_token_type		get_type(char *s);
-t_token				*new_token(char *value);
-void				add_token_back(t_token **head, t_token *new);
-t_token				*build_tokens(char **text);
+
+t_token				*lst_new(char *value);
+t_token				*lst_last(t_token **lst);
+void				lst_addd_back(t_token **lst, t_token *node);
+void				lst_free_list(t_token *lst);
+int					lst_size(t_token *lst);

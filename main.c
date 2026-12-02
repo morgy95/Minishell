@@ -13,24 +13,12 @@ void	free_tab(char **tab)
 	free(tab);
 }
 
-void	free_tokens(t_token *head)
-{
-	t_token	*tmp;
-
-	while (head)
-	{
-		tmp = head->next;
-		free(head->value);
-		free(head);
-		head = tmp;
-	}
-}
-
 int	main(void)
 {
 	char	*input;
-	char	**text;
-	t_token	*tokens;
+	// char	**text;
+	// t_token	*tokens;
+	// int		i;
 
 	while (1)
 	{
@@ -42,13 +30,11 @@ int	main(void)
 		}
 		if (*input)
 		{
-			text = split(input);
-			tokens = build_tokens(text);
+			// text = split(input);
 
-			printf("type ; %d | value ; %s\n", tokens->type, tokens->value);
+			// printf("type ; %d | value ; %s\n", tokens->type, tokens->value);
 
-			free_tab(text);
-			free_tokens(tokens);
+			// lst_free_list(tokens);
 		}
 		free(input);
 	}
