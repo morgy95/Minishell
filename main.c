@@ -13,13 +13,26 @@ void	free_tab(char **tab)
 	free(tab);
 }
 
+void    read_of_list(t_token *token)
+{
+    t_token *lst;
+
+    if (!token)
+        printf("La liste est vide !\n");
+    lst = token;
+    while (lst)
+    {
+        printf("type = %d - value = %s\n", lst->type, lst->value);
+        lst = lst->next;
+    }
+}
+
 int	main(void)
 {
 	char	*input;
-	// char	**text;
-	// t_token	*tokens;
-	// int		i;
+	t_token	*tokens;
 
+	tokens = NULL;
 	while (1)
 	{
 		input = readline("morgy> ");
@@ -30,11 +43,14 @@ int	main(void)
 		}
 		if (*input)
 		{
-			// text = split(input);
-
-			// printf("type ; %d | value ; %s\n", tokens->type, tokens->value);
-
-			// lst_free_list(tokens);
+			tokens = extract_element(input);
+			if (!tokens)
+			{
+				free(input);
+				continue ;
+			}
+			read_of_list(tokens);
+			lst_free_list(tokens);
 		}
 		free(input);
 	}

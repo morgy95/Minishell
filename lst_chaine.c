@@ -1,30 +1,30 @@
 #include "source.h"
 
-t_token *lst_new(char *value)
+t_token	*lst_new(char *value)
 {
-    t_token *node;
+	t_token	*node;
 
-    node = malloc(sizeof(t_token));
-    if (!node)
-        return (NULL);
-    node->value = ft_strdup(value);
-    if (!(node->value))
-        return (free(node), NULL);
-    node->type = get_type(value);
-    node->next = NULL;
-    return (node);
+	node = malloc(sizeof(t_token));
+	if (!node)
+		return (NULL);
+	node->value = ft_strdup(value);
+	if (!(node->value))
+		return (free(node), NULL);
+	node->type = get_type(value);
+	node->next = NULL;
+	return (node);
 }
 
-t_token *lst_last(t_token **lst)
+t_token	*lst_last(t_token **lst)
 {
-    t_token *list;
+	t_token	*list;
 
-    if (!lst || !*lst)
-        return (NULL);
-    list = *lst;
-    while (list->next != NULL)
-        list = list->next;
-    return (list);
+	if (!lst || !*lst)
+		return (NULL);
+	list = *lst;
+	while (list->next != NULL)
+		list = list->next;
+	return (list);
 }
 
 void	lst_addd_back(t_token **lst, t_token *node)
@@ -32,7 +32,7 @@ void	lst_addd_back(t_token **lst, t_token *node)
 	t_token	*last;
 
 	if (!lst || !node)
-        return ;
+		return ;
 	if (!*lst)
 	{
 		*lst = node;
@@ -44,7 +44,7 @@ void	lst_addd_back(t_token **lst, t_token *node)
 
 void	lst_free_list(t_token *lst)
 {
-	t_token *temp;
+	t_token	*temp;
 
 	while (lst)
 	{

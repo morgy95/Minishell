@@ -25,9 +25,7 @@ int					ft_strlen(char *str);
 int					ft_find(char *str, int start, char *search);
 void				ft_print(char *str, char **charset);
 
-char				**safe_maloc(char **txt, char *str);
-int					countSeparator(char *str);
-char				**split(char *str);
+t_token				*extract_element(char *text);
 
 int					ft_strcmp(char *s1, char *s2);
 char				*ft_strdup(char *str);
