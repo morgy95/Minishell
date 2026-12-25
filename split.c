@@ -1,73 +1,46 @@
-#include "source.h"
+#include "minishell.h"
 
-int	checkout_str_element(char c)
+int count_len_word(char *str, int start)
 {
-	if (c == '|')
-		return (1);
-	if (c == '<')
-		return (1);
-	if (c == '>')
-		return (1);
-	if (c == '>')
-		return (1);
-	if (c == '<')
-		return (1);
-	return (0);
-}
-
-int	count_len_word(char *str, int start)
-{
-	int	i;
+	int i;
 
 	i = 0;
-	if (i == 0 && checkout_str_element(str[start + i]))
+	while (str[start + i] && checkout_str_element(str[start + i]) == 0 && str[start + i + 1] == 0)
 		i++;
-	while (str[start + i])
-	{
-		if (checkout_str_element(str[start + i]) == 1)
-			return (i - start);
-		i++;
-	}
 	return (i);
 }
 
-t_token	*complet_node(char *str, int start, int len)
+t_token	*extract_element(char *str)
 {
-	t_token *node;
-	char	*text;
+	t_token **list;
+	t_token	*node;
+	t_token	*n = NULL;
+	char	*value;
 	int		i;
+	int		j;
 
 	i = 0;
-	text = malloc((len + 1) * sizeof(char));
-	if (!text)
-		return (NULL);
-	while (i < len)
+	list = &n;
+	value = NULL;
+	while (str[i])
 	{
-		text[i] = str[start + i];
-		i++;
-	}
-	text[i] = '\0';
-	node = lst_new(text);
-	return (node);
-}
-
-t_token	*extract_element(char *text)
-{
-	t_token			*lst;
-	t_token			*new_node;
-	int				i;
-
-	lst = NULL;
-	i = 0;
-	while (text[i])
-	{
-		if (i == 0 || checkout_str_element(text[i]) == 1)
+		if (i == 0 || checkout_str_element(str[i]))
 		{
-			new_node = complet_node(text, i, count_len_word(text, i));
-			lst_addd_back(&lst, new_node);
-			i += count_len_word(text, i);
+			if (i != 0)
+				i++;
+			if (value != NULL)
+			{
+				value[j] = '\0';
+				node = lst_new(value);
+				lst_add_back(list, node);
+				free(value);
+			}
+			j = 0;
+			value = malloc((count_len_word(str, i) + 1) * sizeof(char));
+			if (!value)
+				return (NULL);
 		}
-		i++;
+		value[j++] = str[i++];
 	}
-	return (lst);
+	return (*list);
 }

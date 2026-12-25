@@ -8,9 +8,11 @@ OBJ_DIR		= obj
 
 SRCS		= main.c \
 			  split.c \
-			  lst_chaine.c \
-			  print.c \
-			  structure.c
+			  lst.c \
+			  structure.c \
+			  checking.c \
+			  util.c \
+
 OBJS		= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 DEPS		= $(OBJS:.o=.d)
 

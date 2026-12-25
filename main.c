@@ -1,17 +1,4 @@
-#include "source.h"
-
-void	free_tab(char **tab)
-{
-	int	i;
-
-	i = 0;
-	while (tab[i])
-	{
-		free(tab[i]);
-		i++;
-	}
-	free(tab);
-}
+#include "minishell.h"
 
 void    read_of_list(t_token *token)
 {
@@ -36,7 +23,7 @@ int	main(void)
 	while (1)
 	{
 		input = readline("morgy> ");
-		if (!input)
+		if (!input || ft_strcmp(input, "exit") == 0)
 		{
 			printf("exit\n");
 			break ;
@@ -44,6 +31,7 @@ int	main(void)
 		if (*input)
 		{
 			tokens = extract_element(input);
+			printf("taille = %d\n", lst_size(tokens));
 			if (!tokens)
 			{
 				free(input);
