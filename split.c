@@ -1,46 +1,57 @@
 #include "minishell.h"
 
-int count_len_word(char *str, int start)
+static int	is_space(char c)
 {
-	int i;
+	return (c == ' ' || (c >= 9 && c <= 13));
+}
 
-	i = 0;
-	while (str[start + i] && checkout_str_element(str[start + i]) == 0 && str[start + i + 1] == 0)
-		i++;
-	return (i);
+static int	is_operator(char c)
+{
+	return (c == '|' || c == '<' || c == '>');
+}
+
+static int	token_len(char *str)
+{
+	int	len;
+
+	if (is_operator(str[0]))
+	{
+		if (str[0] != '|' && str[1] == str[0])
+			return (2);
+		return (1);
+	}
+	len = 0;
+	while (str[len] && !is_space(str[len]) && !is_operator(str[len]))
+		len++;
+	return (len);
 }
 
 t_token	*extract_element(char *str)
 {
-	t_token **list;
+	t_token	*list;
 	t_token	*node;
-	t_token	*n = NULL;
 	char	*value;
 	int		i;
-	int		j;
+	int		len;
 
+	list = NULL;
 	i = 0;
-	list = &n;
-	value = NULL;
-	while (i < ft_strlen(str) + 1)
+	while (str[i])
 	{
-		if (i == 0 || checkout_str_element(str[i]))
+		if (is_space(str[i]))
+			i++;
+		else
 		{
-			if (i != 0)
-				i++;
-			if (value != NULL)
-			{
-				value[j] = '\0';
-				node = lst_new(value);
-				lst_add_back(list, node);
-				free(value);
-			}
-			j = 0;
-			value = malloc((count_len_word(str, i) + 1) * sizeof(char));
+			len = token_len(str + i);
+			value = ft_substr(str, i, len);
 			if (!value)
 				return (NULL);
+			node = lst_new(value);
+			if (!node)
+				return (free(value), NULL);
+			lst_add_back(&list, node);
+			i += len;
 		}
-		value[j++] = str[i++];
 	}
-	return (*list);
+	return (list);
 }

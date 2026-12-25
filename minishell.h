@@ -31,7 +31,6 @@ void				lst_free_list(t_token *lst);
 int					lst_size(t_token *lst);
 
 // ======================== CHECKING.C ======================== //
-int					checkout_str_element(char c);
 
 // ========================== SPLIT.C ========================== //
 t_token				*extract_element(char *str);
@@ -40,3 +39,4 @@ t_token				*extract_element(char *str);
 int					ft_strlen(char *str);
 int					ft_strcmp(char *s1, char *s2);
 char				*ft_strdup(char *str);
+char	            *ft_substr(char *str, int start, int len);

@@ -37,3 +37,21 @@ char	*ft_strdup(char *str)
 	s[i] = '\0';
 	return (s);
 }
+
+char	*ft_substr(char *str, int start, int len)
+{
+	char	*text;
+	int		i;
+
+	text = malloc((len + 1) * sizeof(char));
+	if (!text)
+		return (NULL);
+	i = 0;
+	while (i < len && str[start + i])
+	{
+		text[i] = str[start + i];
+		i++;
+	}
+	text[i] = '\0';
+	return (text);
+}
