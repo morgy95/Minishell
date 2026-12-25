@@ -22,7 +22,7 @@ t_token	*extract_element(char *str)
 	i = 0;
 	list = &n;
 	value = NULL;
-	while (str[i])
+	while (i < ft_strlen(str) + 1)
 	{
 		if (i == 0 || checkout_str_element(str[i]))
 		{
