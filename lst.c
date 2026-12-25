@@ -10,7 +10,7 @@ t_token	*lst_new(char *value)
 	node->value = ft_strdup(value);
 	if (!(node->value))
 		return (free(node), NULL);
-	node->type = get_type(value);
+	node->type = token_get_type(value);
 	node->next = NULL;
 	return (node);
 }

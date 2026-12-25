@@ -21,7 +21,7 @@ typedef struct s_token
 	struct s_token	*next;
 }					t_token;
 
-t_token_type		get_type(char *s);
+t_token_type		token_get_type(char *s);
 
 // =========================== LST.C =========================== //
 t_token				*lst_new(char *value);

@@ -31,7 +31,6 @@ int	main(void)
 		if (*input)
 		{
 			tokens = extract_element(input);
-			printf("taille = %d\n", lst_size(tokens));
 			if (!tokens)
 			{
 				free(input);

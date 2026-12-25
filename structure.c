@@ -1,6 +1,6 @@
 #include "minishell.h"
 
-t_token_type	get_type(char *s)
+t_token_type	token_get_type(char *s)
 {
 	if (ft_strcmp(s, "|") == 0)
 		return (PIPE);
