@@ -12,7 +12,8 @@ SRCS		= main.c \
 			  structure.c \
 			  checking.c \
 			  util.c \
-			  lst_util.c
+			  lst_util.c \
+			  expansion_variables.c
 
 OBJS		= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 DEPS		= $(OBJS:.o=.d)

@@ -10,7 +10,7 @@ static int	is_operator(char c)
 	return (c == '|' || c == '<' || c == '>' || c == '\"');
 }
 
-static int	token_len(char *str)
+int	token_len(char *str)
 {
 	int	len;
 
