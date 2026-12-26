@@ -21,6 +21,7 @@ typedef struct s_token
 	struct s_token	*next;
 }					t_token;
 
+// ========================= STRUCTURE.C ======================= //
 t_token_type		token_get_type(char *s);
 
 // =========================== LST.C =========================== //
@@ -30,7 +31,12 @@ void				lst_add_back(t_token **lst, t_token *node);
 void				lst_free_list(t_token *lst);
 int					lst_size(t_token *lst);
 
-// ======================== CHECKING.C ======================== //
+// ======================== LST_UTIL.c ========================= //
+char				*lst_join_content(t_token *list_start, t_token *list_end);
+void    			free_node(t_token *node);
+void    			remove_node(t_token **list, t_token *node);
+
+// ======================== CHECKING.C ========================= //
 
 // ========================== SPLIT.C ========================== //
 t_token				*extract_element(char *str);
@@ -40,3 +46,4 @@ int					ft_strlen(char *str);
 int					ft_strcmp(char *s1, char *s2);
 char				*ft_strdup(char *str);
 char	            *ft_substr(char *str, int start, int len);
+char				*ft_strjoin(char *s1, char *s2);

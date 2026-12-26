@@ -7,7 +7,7 @@ static int	is_space(char c)
 
 static int	is_operator(char c)
 {
-	return (c == '|' || c == '<' || c == '>');
+	return (c == '|' || c == '<' || c == '>' || c == '\"');
 }
 
 static int	token_len(char *str)
