@@ -1,3 +1,6 @@
+#ifndef MINISHELL_H
+# define MINISHELL_H
+
 #include <errno.h>
 #include <readline/readline.h>
 #include <stdio.h>
@@ -47,3 +50,11 @@ int					ft_strcmp(char *s1, char *s2);
 char				*ft_strdup(char *str);
 char	            *ft_substr(char *str, int start, int len);
 char				*ft_strjoin(char *s1, char *s2);
+
+// =========================== UTIL2.C ========================== //
+int					ft_strncmp(const char *s1, const char *s2, size_t n);
+
+// ======================== ERROR_CASE.C ======================== //
+int					ft_error_case(t_token *list);
+
+#endif

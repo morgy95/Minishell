@@ -18,28 +18,34 @@ int	main(void)
 {
 	char	*input;
 	t_token	*tokens;
+	int		err;
 
-	tokens = NULL;
 	while (1)
 	{
 		input = readline("morgy> ");
 		if (!input || ft_strcmp(input, "exit") == 0)
 		{
 			printf("exit\n");
+			free(input);
 			break ;
 		}
 		if (*input)
 		{
+			// add_history(input);
 			tokens = extract_element(input);
-			if (!tokens)
-			{
-				free(input);
-				continue ;
-			}
 			read_of_list(tokens);
-			lst_free_list(tokens);
+			if (tokens)
+			{
+				err = ft_error_case(tokens);
+				if (err == 2)
+					read_of_list(tokens);
+				else if (err)
+					printf("ERROR\n");
+				lst_free_list(tokens);
+			}
 		}
 		free(input);
 	}
+	rl_clear_history();
 	return (0);
 }
